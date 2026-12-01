@@ -1,0 +1,1138 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head><meta name="ms-sp-authoring-source" content="agent"><style data-sp-site-theme>:root{--colorBrandBackground:#0078d4;--colorBrandBackgroundHover:#106ebe;--colorBrandBackground2:#eff6fc;--colorBrandForeground1:#0078d4;--colorNeutralForeground1:#323130;--colorNeutralForeground2:#605e5c;--colorNeutralForegroundOnBrand:#ffffff;--colorNeutralBackground1:#ffffff;--colorNeutralBackground2:#faf9f8;--colorNeutralStroke1:#d2d0ce;--fontFamily:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2d">
+  <meta name="description" content="Two festive, interactive advent calendars featuring the biggest AI and Infrastructure announcements from Microsoft Ignite 2026.">
+  <title>Ignite the Holidays — AI & Infrastructure Advent Calendars</title>
+  <style>
+    :root {
+      --night: #061624;
+      --night-2: #0a2940;
+      --pine: #0b4a3b;
+      --pine-bright: #13765b;
+      --cranberry: #a72736;
+      --cranberry-bright: #d74755;
+      --gold: #f3c969;
+      --cream: #fff8e8;
+      --ice: #dff6ff;
+      --muted: #a9c1ce;
+      --ink: #102634;
+      --shadow: 0 20px 60px rgba(0,0,0,.32);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(39, 121, 151, .45), transparent 36rem),
+        linear-gradient(160deg, var(--night-2), var(--night) 55%, #04101a);
+      overflow-x: hidden;
+    }
+
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+
+    .skip-link {
+      position: fixed;
+      top: .75rem;
+      left: .75rem;
+      z-index: 1000;
+      padding: .65rem .9rem;
+      border-radius: .6rem;
+      background: #fff;
+      color: #000;
+      transform: translateY(-180%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .snowfield, .snowfield::before, .snowfield::after {
+      position: fixed;
+      inset: -10vh 0 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.78) 0 1.2px, transparent 1.7px),
+        radial-gradient(circle, rgba(255,255,255,.42) 0 1px, transparent 1.5px);
+      background-size: 56px 56px, 93px 93px;
+      background-position: 0 0, 26px 18px;
+      animation: snow 18s linear infinite;
+      opacity: .65;
+    }
+    .snowfield::before, .snowfield::after { content: ""; }
+    .snowfield::before { animation-duration: 27s; transform: scale(1.2); opacity: .34; }
+    .snowfield::after { animation-duration: 38s; transform: scale(.8); opacity: .22; }
+    @keyframes snow { to { background-position: 35px 760px, -28px 930px; } }
+
+    .app-shell { position: relative; z-index: 1; width: min(1180px, calc(100% - 2rem)); margin: 0 auto; }
+
+    header { padding: 4rem 0 2rem; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      gap: .5rem;
+      align-items: center;
+      margin: 0 0 1rem;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 2rem; height: 1px; background: currentColor; opacity: .65; }
+    h1 {
+      max-width: 900px;
+      margin: 0 auto;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 8vw, 6.3rem);
+      line-height: .91;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+    h1 span { display: block; color: var(--gold); font-style: italic; font-size: .76em; }
+    .lede {
+      max-width: 720px;
+      margin: 1.35rem auto 0;
+      color: var(--ice);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.65;
+      text-wrap: balance;
+    }
+
+
+    .calendar-picker {
+      margin: .5rem 0 1.25rem;
+      padding: 1rem;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 1.25rem;
+      background: rgba(3,17,29,.58);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 34px rgba(0,0,0,.18);
+    }
+    .picker-label {
+      margin: 0 0 .75rem;
+      color: var(--muted);
+      font-size: .74rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .calendar-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .calendar-tab {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: .8rem;
+      min-height: 78px;
+      padding: .9rem 1rem;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: .95rem;
+      color: var(--cream);
+      background: rgba(255,255,255,.055);
+      cursor: pointer;
+      text-align: left;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .calendar-tab:hover { transform: translateY(-2px); background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.32); }
+    .calendar-tab[aria-selected="true"] { border-color: var(--gold); background: linear-gradient(135deg, rgba(243,201,105,.18), rgba(255,255,255,.07)); box-shadow: inset 0 0 0 1px rgba(243,201,105,.22), 0 8px 22px rgba(0,0,0,.18); }
+    .tab-icon { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: .75rem; background: rgba(255,255,255,.1); font-size: 1.45rem; }
+    .tab-copy { display: flex; flex-direction: column; gap: .18rem; }
+    .tab-copy strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; }
+    .tab-copy small { color: var(--muted); font-size: .72rem; line-height: 1.35; }
+    .tab-count { color: var(--gold); font-size: .72rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+    .current-calendar { padding: 1.15rem .5rem .15rem; text-align: center; }
+    .current-calendar-kicker { margin: 0 0 .28rem; color: var(--gold); font-size: .68rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .current-calendar h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.55rem, 4vw, 2.25rem); letter-spacing: -.025em; }
+    .current-calendar p:last-child { max-width: 720px; margin: .45rem auto 0; color: var(--muted); font-size: .87rem; line-height: 1.55; text-wrap: balance; }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.25rem 0 1rem;
+      padding: .8rem .9rem;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 1rem;
+      background: rgba(3,17,29,.66);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.16);
+    }
+    .progress-wrap { flex: 1; min-width: 0; }
+    .progress-copy { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .45rem; font-size: .82rem; font-weight: 700; }
+    .progress-copy span:last-child { color: var(--gold); }
+    .progress-track { height: .45rem; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.12); }
+    .progress-bar { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--cranberry-bright), var(--gold)); transition: width .5s ease; }
+    .toolbar-actions { display: flex; gap: .5rem; }
+    .icon-button, .text-button {
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: .75rem;
+      background: rgba(255,255,255,.07);
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .icon-button { width: 2.65rem; height: 2.65rem; display: grid; place-items: center; font-size: 1.15rem; }
+    .text-button { padding: .65rem .85rem; font-size: .78rem; font-weight: 750; }
+    .icon-button:hover, .text-button:hover { transform: translateY(-2px); background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.32); }
+    .icon-button:focus-visible, .text-button:focus-visible, .calendar-tab:focus-visible, .door:focus-visible, .modal-close:focus-visible, .source-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .calendar-note { margin: .85rem 0 1.35rem; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1rem;
+      padding: .5rem 0 4rem;
+    }
+
+    .door {
+      position: relative;
+      min-height: 190px;
+      padding: 0;
+      border: 0;
+      border-radius: 1rem;
+      background: transparent;
+      perspective: 1200px;
+      cursor: pointer;
+      isolation: isolate;
+    }
+    .door:nth-child(7n+1), .door:nth-child(7n+5) { grid-row: span 2; min-height: 396px; }
+    .door:nth-child(7n+3) { grid-column: span 2; }
+    .door-frame {
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(243,201,105,.5);
+      border-radius: inherit;
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      box-shadow: inset 0 0 0 5px rgba(0,0,0,.12), 0 13px 28px rgba(0,0,0,.22);
+      overflow: hidden;
+    }
+    .door-reveal {
+      position: absolute;
+      inset: .5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: .45rem;
+      padding: 1rem;
+      border-radius: .62rem;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 78% 16%, rgba(243,201,105,.34), transparent 32%),
+        linear-gradient(145deg, #0e6953, #07372f 72%);
+      text-align: left;
+    }
+    .door:nth-child(3n+2) .door-reveal { background: radial-gradient(circle at 78% 16%, rgba(243,201,105,.3), transparent 32%), linear-gradient(145deg, #bc3543, #681b29 72%); }
+    .door:nth-child(3n) .door-reveal { background: radial-gradient(circle at 78% 16%, rgba(243,201,105,.3), transparent 32%), linear-gradient(145deg, #25627a, #12354a 72%); }
+    .reveal-icon { font-size: 1.8rem; filter: drop-shadow(0 5px 5px rgba(0,0,0,.25)); }
+    .reveal-category { color: var(--gold); font-size: .67rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .reveal-title { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.05; }
+    .reveal-prompt { margin-top: .25rem; font-size: .7rem; opacity: .72; }
+
+    .door-front {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1rem;
+      border: 2px solid rgba(255,255,255,.12);
+      border-radius: inherit;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transition: transform .78s cubic-bezier(.2,.75,.18,1), filter .25s ease;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.15), transparent 32%),
+        linear-gradient(155deg, var(--cranberry-bright), #7b1825 72%);
+      box-shadow: inset 0 0 0 7px rgba(0,0,0,.11), 0 13px 30px rgba(0,0,0,.22);
+    }
+    .door:nth-child(3n+2) .door-front { background: linear-gradient(135deg, rgba(255,255,255,.13), transparent 32%), linear-gradient(155deg, var(--pine-bright), #073e34 72%); }
+    .door:nth-child(3n) .door-front { background: linear-gradient(135deg, rgba(255,255,255,.12), transparent 32%), linear-gradient(155deg, #2e6f89, #12384c 72%); }
+    .door-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .17;
+      background-image:
+        linear-gradient(30deg, transparent 40%, rgba(255,255,255,.4) 40% 43%, transparent 43%),
+        linear-gradient(150deg, transparent 40%, rgba(255,255,255,.3) 40% 43%, transparent 43%);
+      background-size: 38px 66px;
+    }
+    .door:hover .door-front { filter: brightness(1.12); }
+    .door.is-open .door-front { transform: rotateY(-106deg); filter: brightness(.82); }
+    .door-number { position: relative; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.4rem, 5vw, 4rem); line-height: .9; font-weight: 700; color: var(--gold); text-shadow: 0 3px 12px rgba(0,0,0,.26); }
+    .door-label { position: relative; max-width: 11ch; color: rgba(255,255,255,.82); font-size: .7rem; font-weight: 800; letter-spacing: .11em; text-align: left; text-transform: uppercase; }
+    .door-knob { position: absolute; right: .85rem; top: 50%; width: .8rem; height: .8rem; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.35); }
+
+    .door.is-open::after {
+      content: "✓";
+      position: absolute;
+      z-index: 4;
+      right: .65rem;
+      top: .65rem;
+      display: grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--gold);
+      font-size: .75rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0,0,0,.22);
+    }
+
+    .source-strip {
+      margin: 0 0 3rem;
+      padding: 1.25rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 1rem;
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .source-strip a { color: var(--gold); text-underline-offset: .2em; }
+
+    footer { padding: 0 0 3rem; color: #7f9ba8; text-align: center; font-size: .78rem; }
+
+    dialog {
+      width: min(660px, calc(100% - 1.5rem));
+      max-height: min(84vh, 760px);
+      padding: 0;
+      border: 0;
+      border-radius: 1.25rem;
+      color: var(--ink);
+      background: var(--cream);
+      box-shadow: 0 30px 100px rgba(0,0,0,.55);
+      overflow: hidden;
+    }
+    dialog::backdrop { background: rgba(1,9,16,.78); backdrop-filter: blur(8px); }
+    .modal-art {
+      min-height: 155px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem;
+      color: #fff;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(243,201,105,.48), transparent 30%),
+        linear-gradient(135deg, #0d6d56, #0a3040);
+    }
+    .modal-day { color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-size: 4rem; line-height: .8; font-weight: 700; }
+    .modal-icon { font-size: 3rem; filter: drop-shadow(0 6px 7px rgba(0,0,0,.28)); }
+    .modal-body { padding: 1.5rem; }
+    .modal-topline { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+    .modal-category { margin: 0 0 .45rem; color: var(--pine-bright); font-size: .72rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .modal-title { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.75rem, 5vw, 2.6rem); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+    .modal-close { flex: 0 0 auto; width: 2.3rem; height: 2.3rem; border: 0; border-radius: 999px; color: var(--ink); background: #e8dfcb; cursor: pointer; font-size: 1.35rem; }
+    .status { display: inline-flex; margin: 1rem 0 .1rem; padding: .36rem .62rem; border-radius: 999px; color: #6b4300; background: #f4dfaa; font-size: .72rem; font-weight: 850; letter-spacing: .04em; }
+    .summary { margin: 1rem 0 0; color: #294351; font-size: 1rem; line-height: 1.65; }
+    .why {
+      margin: 1.1rem 0 0;
+      padding: 1rem;
+      border-left: 4px solid var(--cranberry-bright);
+      border-radius: .2rem .75rem .75rem .2rem;
+      background: #f2ead9;
+      color: #3e4f58;
+      line-height: 1.55;
+    }
+    .why strong { color: var(--cranberry); }
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      margin-top: 1.25rem;
+      padding: .78rem 1rem;
+      border-radius: .72rem;
+      color: #fff;
+      background: var(--pine);
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .source-link:hover { transform: translateY(-2px); background: var(--pine-bright); }
+
+    .toast {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      bottom: 1.2rem;
+      max-width: calc(100% - 2rem);
+      padding: .75rem 1rem;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      color: var(--cream);
+      background: rgba(3,17,29,.92);
+      box-shadow: var(--shadow);
+      transform: translate(-50%, 170%);
+      transition: transform .28s ease;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+
+    @media (max-width: 960px) {
+      .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .door:nth-child(7n+1), .door:nth-child(7n+5) { grid-row: auto; min-height: 200px; }
+      .door:nth-child(7n+3) { grid-column: span 1; }
+    }
+    @media (max-width: 620px) {
+      header { padding-top: 2.8rem; }
+      .app-shell { width: min(100% - 1rem, 1180px); }
+      .calendar-tabs { grid-template-columns: 1fr; }
+      .calendar-tab { min-height: 70px; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .toolbar-actions { justify-content: flex-end; }
+      .calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+      .door { min-height: 180px !important; }
+      .door:nth-child(5n+1) { grid-column: span 2; }
+      .modal-art { min-height: 120px; }
+      .modal-body { padding: 1.15rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .snowfield { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#calendar">Skip to the calendar</a>
+  <div class="snowfield" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header>
+      <p class="eyebrow">2 calendars · 48 announcements</p>
+      <h1>Ignite <span>the Holidays</span></h1>
+      <p class="lede">Choose AI or Infrastructure, then open a door, hear one of several festive Christmas melodies and unwrap one of the biggest announcements from Microsoft Ignite 2026.</p>
+    </header>
+
+    <main>
+      <section class="calendar-picker" aria-labelledby="pickerTitle">
+        <p class="picker-label" id="pickerTitle">Choose your advent calendar</p>
+        <div class="calendar-tabs" role="tablist" aria-label="Ignite announcement themes">
+          <button class="calendar-tab" id="aiCalendarTab" type="button" role="tab" aria-selected="true" aria-controls="calendar" data-calendar="ai">
+            <span class="tab-icon" aria-hidden="true">✨</span>
+            <span class="tab-copy"><strong>AI announcements</strong><small>Copilot, agents, Microsoft IQ, Foundry, data and AI security</small></span>
+            <span class="tab-count">24 doors</span>
+          </button>
+          <button class="calendar-tab" id="infrastructureCalendarTab" type="button" role="tab" aria-selected="false" aria-controls="calendar" data-calendar="infrastructure">
+            <span class="tab-icon" aria-hidden="true">☁️</span>
+            <span class="tab-copy"><strong>Infrastructure announcements</strong><small>Azure, compute, AKS, operations, Windows Server, databases and resilience</small></span>
+            <span class="tab-count">24 doors</span>
+          </button>
+        </div>
+        <div class="current-calendar" aria-live="polite">
+          <p class="current-calendar-kicker">Selected calendar</p>
+          <h2 id="currentCalendarTitle">The biggest AI announcements</h2>
+          <p id="currentCalendarDescription">Twenty-four highlights spanning copilots, agents, models, context, governance, data and the platforms that put AI to work.</p>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Calendar controls">
+        <div class="progress-wrap">
+          <div class="progress-copy"><span id="progressLabel">Your AI festive catch-up</span><span id="progressText">0 of 24 opened</span></div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+        <div class="toolbar-actions">
+          <button class="text-button" id="resetButton" type="button" title="Close all doors for this session">Reset</button>
+          <button class="icon-button" id="soundButton" type="button" aria-pressed="false" aria-label="Mute Christmas sounds" title="Mute Christmas sounds">🔔</button>
+        </div>
+      </section>
+
+      <p class="calendar-note">Both calendars are available in full. Each keeps separate progress while this page stays open; refreshing starts them again.</p>
+      <section class="calendar" id="calendar" role="tabpanel" aria-labelledby="aiCalendarTab" aria-label="Ignite 2026 AI announcements advent calendar"></section>
+
+      <aside class="source-strip">
+        Both calendars are curated from the official <a href="https://news.microsoft.com/events/ignite/2026/book-of-news/" target="_blank" rel="noopener noreferrer">Microsoft Ignite 2026 Book of News</a>,
+        <a href="https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/" target="_blank" rel="noopener noreferrer">opening keynote</a> and official Microsoft product blogs. Each reveal links to a primary source. Content checked 1 December 2026.
+      </aside>
+    </main>
+
+    <footer>This independent festive recap is not an official Microsoft product. Trademarks belong to their respective owners.</footer>
+  </div>
+
+  <dialog id="announcementDialog" aria-labelledby="modalTitle">
+    <div class="modal-art">
+      <span class="modal-day" id="modalDay" aria-hidden="true"></span>
+      <span class="modal-icon" id="modalIcon" aria-hidden="true"></span>
+    </div>
+    <div class="modal-body">
+      <div class="modal-topline">
+        <div>
+          <p class="modal-category" id="modalCategory"></p>
+          <h2 class="modal-title" id="modalTitle"></h2>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close announcement">×</button>
+      </div>
+      <span class="status" id="modalStatus"></span>
+      <p class="summary" id="modalSummary"></p>
+      <p class="why" id="modalWhy"></p>
+      <a class="source-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">Read the official announcement <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const calendars = {
+      ai: {
+        name: "The biggest AI announcements",
+        shortName: "AI",
+        description: "Twenty-four highlights spanning copilots, agents, models, context, governance, data and the platforms that put AI to work.",
+        ariaLabel: "Ignite 2026 AI announcements advent calendar",
+        doorLabel: "An AI spark from Ignite",
+        announcements: [
+      {
+        day: 1, icon: "✨", category: "Microsoft 365 Copilot", status: "New experience",
+        title: "The new Copilot: one home for work",
+        summary: "Copilot now brings Chat, Cowork, Code and Autopilot into one experience. Home becomes the starting point for quick answers or delegated, multi-step work, while the wider Copilot experience connects knowledge work, coding and business processes.",
+        why: "A clearer front door to AI at work — from a conversation to long-running, outcome-focused tasks.",
+        url: "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/"
+      },
+      {
+        day: 2, icon: "🤝", category: "Microsoft 365 Copilot", status: "Frontier",
+        title: "Copilot Workspaces",
+        summary: "Copilot Workspaces gives people and their Autopilots a shared space in Microsoft Teams, so humans and agents can work from common context and move projects forward together.",
+        why: "It moves Copilot from a single-player assistant toward a multiplayer way of working.",
+        url: "https://support.microsoft.com/en-us/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces"
+      },
+      {
+        day: 3, icon: "🧠", category: "Microsoft IQ", status: "Frontier public preview",
+        title: "Microsoft IQ: context for every agent",
+        summary: "Microsoft IQ is an enterprise context management platform that brings together Work IQ, Fabric IQ, Foundry IQ, Web IQ and more than 350 connectors. Business plugins package trusted context, skills and tools for reuse across apps and agents.",
+        why: "Agents become more useful when they can securely reason over the organisation's own knowledge, data and processes.",
+        url: "https://www.microsoft.com/ai/microsoft-iq"
+      },
+      {
+        day: 4, icon: "🗂️", category: "Work IQ", status: "GA + preview updates",
+        title: "Work IQ gets deeper memory and control",
+        summary: "New generally available Work IQ capabilities help agents remember useful context, create and edit content and handle more complex tasks. Preview capabilities add more proactive agents and expanded enterprise controls.",
+        why: "Richer work context can make agents more consistent, proactive and governable across everyday tasks.",
+        url: "https://aka.ms/WorkIQIgnite2026"
+      },
+      {
+        day: 5, icon: "⚡", category: "Microsoft AI + Foundry", status: "New models + GA",
+        title: "Models built for code, cyber and decisions",
+        summary: "Microsoft introduced Code 2 and Code 2 Flash for agentic coding, Cyber 2 Flash for security work, and made Microsoft-Decision-1.1 generally available. GPT 6.2 and new Meta models were also announced for Microsoft Foundry.",
+        why: "Purpose-built and multi-model choice helps match quality, speed and cost to the task.",
+        url: "https://microsoft.ai/news/microsoft-ignite-2026/"
+      },
+      {
+        day: 6, icon: "📊", category: "Agent 365", status: "Frontier",
+        title: "Agent 365 Business Analytics",
+        summary: "Agent 365 Business Analytics connects AI spend, adoption and business outcomes in one place, including measures such as task success and hours assisted.",
+        why: "It gives leaders a clearer line of sight from AI cost to delivered value and where to invest next.",
+        url: "https://aka.ms/a365businessanalytics/blog"
+      },
+      {
+        day: 7, icon: "🛡️", category: "Microsoft Security", status: "Generally available",
+        title: "Microsoft Perception",
+        summary: "Microsoft Perception is an agentic security system with red, blue and green agent teams that can simulate attacks, detect threats and remediate issues through governed playbooks.",
+        why: "It connects defensive signals and actions across identity, endpoints, cloud, apps and agents at machine speed — with people in control.",
+        url: "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/"
+      },
+      {
+        day: 8, icon: "🔎", category: "Responsible AI", status: "New initiative",
+        title: "AI Transparency Initiative",
+        summary: "Microsoft and organisations across industries launched an initiative to advance independent verification, transparency, security and governance for models and agents, including collaboration with NIST's Agent Standards Initiative.",
+        why: "Trusted AI needs evidence about what systems see and do — not only what a model says about itself.",
+        url: "https://news.microsoft.com/source/2026/11/17/microsoft-and-organizations-across-industries-launch-ai-transparency-initiative-to-strengthen-enterprise-trust-in-ai-models-and-agents/"
+      },
+      {
+        day: 9, icon: "☁️", category: "Copilot + Salesforce", status: "Public preview",
+        title: "Salesforce in Copilot",
+        summary: "The Copilotforce integrations connect Salesforce with Microsoft Copilot, Teams and Fabric. Salesforce in Copilot arrives with more than 38 pre-built sales skills to bring customer context into the flow of work.",
+        why: "People can act on CRM context without continually switching between systems.",
+        url: "https://news.microsoft.com/source/2026/11/17/microsoft-and-salesforce-announce-copilotforce-bringing-trusted-customer-context-and-action-into-microsoft-ai-experiences/"
+      },
+      {
+        day: 10, icon: "⚙️", category: "Copilot Platform", status: "Generally available + previews",
+        title: "Copilot Managed Runtime",
+        summary: "Copilot Managed Runtime now supports locally built agents and workflows, with early access Code Agents, built-in Agent 365 integration and a Fabric integration in Frontier public preview.",
+        why: "Builders get a managed path to run agents with enterprise governance and deeper data integration.",
+        url: "https://techcommunity.microsoft.com/blog/copilot-managed-runtime-blog/copilot-managed-runtime-is-now-generally-available-with-additional-new-preview-f/4571846"
+      },
+      {
+        day: 11, icon: "🏢", category: "Dynamics 365", status: "Generally available",
+        title: "Dynamics 365 in Copilot",
+        summary: "Updated plugins for Dynamics 365 Sales, Service and Finance and Operations bring business application context and actions into Copilot.",
+        why: "Core CRM and ERP work can meet employees in the Copilot experience they already use.",
+        url: "https://aka.ms/D365Ignite2026"
+      },
+      {
+        day: 12, icon: "🔐", category: "Microsoft Purview", status: "Public preview from January 2027",
+        title: "DLP that protects AI grounding",
+        summary: "Microsoft Purview announced data loss prevention that can stop Copilot from processing sensitive information even when files are not labelled, plus DLP controls for local agents such as Claude Code and GitHub Copilot.",
+        why: "Sensitive data can stay protected as AI works across cloud and local development environments.",
+        url: "https://techcommunity.microsoft.com/blog/microsoft-security-blog/secure-the-data-that-fuels-ai-with-microsoft-purview/4573266"
+      },
+      {
+        day: 13, icon: "🖥️", category: "Windows 365", status: "Private preview enhancements",
+        title: "Windows 365 for Agents",
+        summary: "Windows 365 for Agents gives autonomous agents secure, managed Cloud PCs so they can use browser, legacy and line-of-business apps — including software without an API. It is now eligible for Copilot Credits.",
+        why: "Agents can operate existing Windows applications at scale inside a governed, persistent environment.",
+        url: "https://aka.ms/W365Ignite26Blog"
+      },
+      {
+        day: 14, icon: "📦", category: "Windows", status: "GA + preview improvements",
+        title: "Execution Containers for safer agents",
+        summary: "Microsoft Execution Containers isolate agent work with controls over files, networks and identity. Ignite additions include process-container improvements, learning and permissive modes, and experimental hardware-backed Local Micro VMs.",
+        why: "Containment gives agents useful access without giving them unrestricted access to the whole device.",
+        url: "https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/"
+      },
+      {
+        day: 15, icon: "💻", category: "Windows + GitHub Copilot", status: "Preview",
+        title: "Hybrid Intelligence on the PC",
+        summary: "GitHub Copilot Fusion can route coding tasks to local models on supported developer PCs. Local context, local actions and local models are also coming to Copilot on Copilot+ PCs.",
+        why: "Running the right work locally or in the cloud can improve privacy, responsiveness and token economics.",
+        url: "https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/"
+      },
+      {
+        day: 16, icon: "🔒", category: "Windows Security", status: "GA + preview",
+        title: "A more resilient Windows foundation",
+        summary: "The Windows endpoint security platform and Windows administrator protection are generally available, while Windows baseline protection is in preview. The platform lets security providers move critical protection out of kernel mode and limits elevation to the task that needs it.",
+        why: "The changes aim to reduce endpoint risk and improve resilience without weakening security coverage.",
+        url: "https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/"
+      },
+      {
+        day: 17, icon: "🧱", category: "Windows Server", status: "Public preview",
+        title: "Windows Server 2028",
+        summary: "Windows Server 2028 adds hardened defaults, post-quantum cryptography, modern NVMe storage and more consistent management. It also extends Microsoft Foundry and agent governance toward hybrid AI inference close to enterprise data.",
+        why: "Organisations can run AI near critical applications and data while connecting that estate to Azure.",
+        url: "https://aka.ms/WindowsServer2028Announcement"
+      },
+      {
+        day: 18, icon: "🧩", category: "Azure Infrastructure", status: "Generally available",
+        title: "Azure Cobalt 200 VMs",
+        summary: "Microsoft's next-generation Arm-based general-purpose VMs are generally available, delivering up to 50% better CPU performance than Cobalt 100 and adding options for in-memory databases and storage-heavy workloads.",
+        why: "A large share of agent work happens around the model, so faster, more efficient CPUs can materially affect end-to-end performance.",
+        url: "https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/"
+      },
+      {
+        day: 19, icon: "🚀", category: "Azure + GitHub", status: "Generally available",
+        title: "Azure Catalyst",
+        summary: "Azure Catalyst unifies AI-powered discovery, planning, migration and modernisation across Azure and GitHub, connecting estate-level insight with Azure Copilot and GitHub Copilot execution.",
+        why: "Teams can move from understanding a legacy estate to modernising infrastructure, applications and data through one connected plan.",
+        url: "https://azure.microsoft.com/en-us/blog/introducing-azure-catalyst-agentic-modernization-and-new-ai-infrastructure-innovations/"
+      },
+      {
+        day: 20, icon: "☸️", category: "Microsoft Foundry + AKS", status: "Preview",
+        title: "From Foundry to Kubernetes",
+        summary: "Microsoft Foundry models and agents can move into customer-controlled Azure Kubernetes Service clusters. Preview capabilities such as Agent Grid, Agent Sandbox for AKS and Flex nodes strengthen networking, isolation and deployment choice.",
+        why: "Builders can keep a consistent workflow while gaining more control over infrastructure, security, cost, region and portability.",
+        url: "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/"
+      },
+      {
+        day: 21, icon: "🛠️", category: "Azure Operations", status: "GA + preview",
+        title: "Agentic cloud operations",
+        summary: "Azure Copilot's deployment agent is generally available, Azure Monitor health models turn telemetry into business-aware context, and Azure SRE Agent adds new enterprise controls, cross-agent work and broader investigation capabilities in preview.",
+        why: "Cloud agents can help teams deploy, diagnose and remediate faster while keeping governance and human oversight in place.",
+        url: "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/#agentic-operations"
+      },
+      {
+        day: 22, icon: "🐘", category: "Azure Databases", status: "Generally available",
+        title: "Azure HorizonDB",
+        summary: "Azure HorizonDB is a fully managed, PostgreSQL-compatible database for mission-critical AI applications, combining millisecond latency, vector indexing, enterprise security and familiar developer tools.",
+        why: "Transactions, vectors and AI reasoning can live in one operational data platform built for production scale.",
+        url: "https://azure.microsoft.com/en-us/products/horizondb"
+      },
+      {
+        day: 23, icon: "🌌", category: "Microsoft Fabric", status: "Public preview",
+        title: "Fabric HorizonDB",
+        summary: "Fabric HorizonDB brings a serverless, Fabric-native PostgreSQL experience alongside SQL database in Fabric and Cosmos DB in Fabric, and will serve as the PostgreSQL backend for Fabric apps.",
+        why: "Operational data, analytics and AI can come together with less data movement and platform complexity.",
+        url: "https://aka.ms/Fabric-HorizonDB"
+      },
+      {
+        day: 24, icon: "🎁", category: "Microsoft Fabric", status: "Generally available",
+        title: "Fabric apps",
+        summary: "Fabric apps turns trusted enterprise data into governed applications. Developers and coding agents can use open-source tools while Fabric provisions databases, authentication, security and other backend services.",
+        why: "It shortens the journey from a Copilot-built idea or coded prototype to a governed application that can scale across the organisation.",
+        url: "https://www.microsoft.com/en-us/microsoft-fabric/features/rayfin"
+      }
+    ]
+      },
+      infrastructure: {
+        name: "The biggest Infrastructure announcements",
+        shortName: "Infrastructure",
+        description: "Twenty-four highlights across Azure, compute, AKS, operations, Windows Server, databases, confidential computing and resilience.",
+        ariaLabel: "Ignite 2026 Infrastructure announcements advent calendar",
+        doorLabel: "An infrastructure gift",
+        announcements: [
+      {
+        day: 1, icon: "🧪", category: "Azure Resilience", status: "Generally available",
+        title: "Azure Chaos Studio Workspaces",
+        summary: "Chaos Studio Workspaces make it easier to organise resilience testing around groups of resources and reusable disruption scenarios, including availability-zone loss and database failover.",
+        why: "Repeatable, estate-level chaos testing helps teams expose recovery gaps before real failures do.",
+        url: "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+      },
+      {
+        day: 2, icon: "☸️", category: "AKS Resilience", status: "Generally available",
+        title: "Chaos Studio extension for AKS",
+        summary: "The Azure Chaos Studio extension for Azure Kubernetes Service brings controlled disruption testing to Kubernetes pods with a reduced-permission model.",
+        why: "Platform teams can validate application recovery in Kubernetes without granting broader access than the experiment needs.",
+        url: "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+      },
+      {
+        day: 3, icon: "🔐", category: "Confidential Computing", status: "Preview",
+        title: "VR72 confidential AI infrastructure",
+        summary: "Azure previewed VR72 multi-GPU confidential computing, creating a path to protect large AI models that extend beyond a single GPU while they are being processed.",
+        why: "Confidential multi-GPU infrastructure expands the range of sensitive AI workloads that can run with hardware-backed data-in-use protection.",
+        url: "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+      },
+      {
+        day: 4, icon: "🧿", category: "Confidential Computing", status: "Preview",
+        title: "Azure Confidential Enclaves",
+        summary: "Azure Confidential Enclaves create a smaller trusted execution environment inside a broader virtual machine, narrowing the components that must be trusted and verified.",
+        why: "A smaller trust boundary can strengthen protection for highly sensitive code and data in use.",
+        url: "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+      },
+      {
+        day: 5, icon: "📦", category: "Confidential AKS", status: "Preview",
+        title: "AKS Kata CoCo confidential containers",
+        summary: "AKS Kata CoCo confidential containers combine Kubernetes portability with a reduced, hardware-backed trusted environment for sensitive containerised workloads.",
+        why: "Teams gain stronger workload isolation while retaining familiar cloud-native deployment patterns.",
+        url: "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+      },
+      {
+        day: 6, icon: "🤝", category: "Confidential Data", status: "Preview",
+        title: "Azure Confidential Clean Room",
+        summary: "Azure Confidential Clean Room enables multiple parties to analyse combined data while helping protect each participant's raw information from collaborators and cloud operators.",
+        why: "Organisations can pursue shared insights without first giving up control of sensitive source data.",
+        url: "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+      },
+      {
+        day: 7, icon: "🧩", category: "Azure Compute", status: "Generally available",
+        title: "Azure Cobalt 200 VMs",
+        summary: "Microsoft's next-generation Arm-based general-purpose VMs deliver up to 50% better CPU performance than Cobalt 100, with modes for consistent or peak speed and options for memory- and storage-heavy workloads.",
+        why: "Higher CPU efficiency improves the services around AI models as well as mainstream cloud-native workloads.",
+        url: "https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/"
+      },
+      {
+        day: 8, icon: "🧠", category: "Azure AI Infrastructure", status: "Preview capabilities",
+        title: "An AI core from compute to networking",
+        summary: "Azure is bringing compute, storage, networking, security and orchestration together as a production foundation for models and agents, while retaining model, region and infrastructure choice.",
+        why: "A coordinated platform reduces the integration burden of building and operating production AI infrastructure.",
+        url: "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/#ai-core"
+      },
+      {
+        day: 9, icon: "🕸️", category: "Agent Networking", status: "Preview",
+        title: "Agent Grid",
+        summary: "Agent Grid provides central policy enforcement for communication among agents, models, tools and Azure services.",
+        why: "As agent systems become distributed, governed connectivity becomes a core infrastructure control plane.",
+        url: "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/#ai-core"
+      },
+      {
+        day: 10, icon: "🏗️", category: "AKS Isolation", status: "Preview",
+        title: "Agent Sandbox extension for AKS",
+        summary: "The Agent Sandbox extension for Azure Kubernetes Service runs agent-written code in sandboxes isolated at the virtual-machine level.",
+        why: "Strong isolation lets platforms execute dynamic agent code with a more defensible security boundary.",
+        url: "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/#ai-core"
+      },
+      {
+        day: 11, icon: "↔️", category: "Hybrid Kubernetes", status: "Preview",
+        title: "Flex nodes for AKS",
+        summary: "Flex nodes extend Azure Kubernetes Service clusters to customer-owned servers outside Azure while keeping a consistent Kubernetes control experience.",
+        why: "Teams can place workloads for latency, sovereignty or hardware needs without creating a separate orchestration island.",
+        url: "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/#ai-core"
+      },
+      {
+        day: 12, icon: "🚢", category: "Microsoft Foundry + AKS", status: "Preview",
+        title: "Foundry models and agents on AKS",
+        summary: "Microsoft Foundry can move open-weight models and agents into customer-controlled AKS clusters using existing infrastructure, security policies and governance.",
+        why: "Builders keep a consistent workflow from experimentation to production while gaining Kubernetes control over performance, cost and placement.",
+        url: "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/#ai-core"
+      },
+      {
+        day: 13, icon: "🚀", category: "Azure + GitHub", status: "Generally available",
+        title: "Azure Catalyst",
+        summary: "Azure Catalyst unifies AI-powered discovery, planning, migration and modernisation across Azure and GitHub, connecting estate insight with Azure Copilot and GitHub Copilot execution.",
+        why: "Infrastructure, application and data modernisation can move from assessment to execution through one connected plan.",
+        url: "https://azure.microsoft.com/en-us/blog/introducing-azure-catalyst-agentic-modernization-and-new-ai-infrastructure-innovations/"
+      },
+      {
+        day: 14, icon: "🗺️", category: "Cloud Modernisation", status: "GA + preview enhancements",
+        title: "Azure Catalyst agent",
+        summary: "The Azure Catalyst agent is generally available for migration planning, with preview enhancements for richer estate insight, application discovery, cost comparison and execution across apps, databases, storage and networking.",
+        why: "Agent-led assessment can shorten the path from a complex estate inventory to an actionable modernisation roadmap.",
+        url: "https://azure.microsoft.com/en-us/blog/introducing-azure-catalyst-agentic-modernization-and-new-ai-infrastructure-innovations/"
+      },
+      {
+        day: 15, icon: "🏭", category: "Azure Operations", status: "Generally available",
+        title: "Azure Copilot deployment agent",
+        summary: "Azure Copilot's deployment agent turns requirements expressed in natural language into deployed cloud workloads, with people retaining control of the result.",
+        why: "A deployment-focused agent can reduce repetitive configuration work and make approved infrastructure patterns easier to consume.",
+        url: "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/#agentic-operations"
+      },
+      {
+        day: 16, icon: "💓", category: "Azure Monitor", status: "Generally available",
+        title: "Azure Monitor health models",
+        summary: "Health models turn telemetry into a real-time graph of application architecture, dependencies and business priorities so teams and agents can see what is affected and why.",
+        why: "Business-aware operational context helps prioritise incidents and supports more accurate automated investigation.",
+        url: "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/#agentic-operations"
+      },
+      {
+        day: 17, icon: "🛠️", category: "Site Reliability", status: "Preview enhancements",
+        title: "Azure SRE Agent enterprise controls",
+        summary: "Azure SRE Agent adds customer-managed keys, Entra Agent ID and Agent 365 integration, cross-agent communication, Teams integration and broader multicloud investigation capabilities.",
+        why: "The updates make agentic operations more governable and useful across complex production estates.",
+        url: "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/#agentic-operations"
+      },
+      {
+        day: 18, icon: "🧱", category: "Windows Server", status: "Public preview",
+        title: "Windows Server 2028",
+        summary: "Windows Server 2028 adds hardened defaults, post-quantum cryptography, modern NVMe storage and more consistent management across datacentre, cloud and edge.",
+        why: "It modernises the Windows infrastructure foundation while extending it toward hybrid AI inference near enterprise data.",
+        url: "https://aka.ms/WindowsServer2028Announcement"
+      },
+      {
+        day: 19, icon: "📦", category: "Windows Infrastructure", status: "GA + preview improvements",
+        title: "Microsoft Execution Containers",
+        summary: "Execution Containers isolate agent work with controls over files, networks and identity, with process-container improvements and experimental hardware-backed Local Micro VMs.",
+        why: "Contained execution creates a safer infrastructure layer for autonomous work on Windows endpoints.",
+        url: "https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/"
+      },
+      {
+        day: 20, icon: "🛡️", category: "Windows Security", status: "Generally available",
+        title: "Windows endpoint security platform",
+        summary: "The Windows endpoint security platform lets security vendors run critical protection outside kernel mode while maintaining integrated endpoint defences.",
+        why: "Reducing kernel-mode dependency aims to improve endpoint resilience without sacrificing security coverage.",
+        url: "https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/"
+      },
+      {
+        day: 21, icon: "🔒", category: "Windows Security", status: "Preview",
+        title: "Windows baseline protection",
+        summary: "Windows baseline protection introduces a new security foundation alongside generally available administrator protection and the endpoint security platform.",
+        why: "Stronger defaults and task-scoped elevation reduce the infrastructure risk created by standing privileges and inconsistent configuration.",
+        url: "https://blogs.windows.com/windowsexperience/2026/11/17/microsoft-ignite-2026-building-windows-for-the-next-era-of-work/"
+      },
+      {
+        day: 22, icon: "🐘", category: "Azure Databases", status: "Generally available",
+        title: "Azure HorizonDB",
+        summary: "Azure HorizonDB is a fully managed, PostgreSQL-compatible database for mission-critical AI applications, combining millisecond latency, vector indexing, enterprise security and familiar tooling.",
+        why: "Transactions, vectors and AI reasoning can share one production-grade operational data platform.",
+        url: "https://azure.microsoft.com/en-us/products/horizondb"
+      },
+      {
+        day: 23, icon: "🌌", category: "Microsoft Fabric", status: "Public preview",
+        title: "Fabric HorizonDB",
+        summary: "Fabric HorizonDB brings a serverless, Fabric-native PostgreSQL experience alongside SQL database and Cosmos DB in Fabric, connecting operational data with analytics and AI.",
+        why: "A Fabric-native database reduces data movement between operational applications and governed analytics.",
+        url: "https://aka.ms/Fabric-HorizonDB"
+      },
+      {
+        day: 24, icon: "💾", category: "Azure Cosmos DB", status: "GA + preview updates",
+        title: "Cosmos DB platform upgrades",
+        summary: "Azure Cosmos DB adds a generally available shell, Rust SDK, semantic reranking, full-text relevance scores and vault-based Azure Backup, plus preview AI-assisted data modelling in VS Code.",
+        why: "The combined updates strengthen the database lifecycle from design and retrieval through production protection.",
+        url: "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+      }
+    ]
+      }
+    };
+
+    const calendar = document.getElementById("calendar");
+    const dialog = document.getElementById("announcementDialog");
+    const soundButton = document.getElementById("soundButton");
+    const resetButton = document.getElementById("resetButton");
+    const toast = document.getElementById("toast");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const currentCalendarTitle = document.getElementById("currentCalendarTitle");
+    const currentCalendarDescription = document.getElementById("currentCalendarDescription");
+    const calendarTabs = [...document.querySelectorAll(".calendar-tab")];
+
+    // Session-only state keeps the app compatible with restricted sandbox previews.
+    // No persistent browser storage API is accessed by this page.
+    let activeCalendarKey = "ai";
+    let muted = false;
+    const opened = { ai: new Set(), infrastructure: new Set() };
+    let audioContext;
+    let activeSoundNodes = [];
+    let toastTimer;
+
+    // Traditional, public-domain Christmas melodies. A different tune is selected
+    // on each door opening, then the collection repeats in a new random order.
+    const christmasTunes = [
+      {
+        name: "Jingle Bells",
+        beat: .19,
+        notes: [
+          [659.25, 1], [659.25, 1], [659.25, 2],
+          [659.25, 1], [659.25, 1], [659.25, 2],
+          [659.25, 1], [783.99, 1], [523.25, 1], [587.33, 1], [659.25, 3]
+        ]
+      },
+      {
+        name: "Deck the Halls",
+        beat: .17,
+        notes: [
+          [392.00, 1.5], [349.23, .5], [329.63, 1], [293.66, 1],
+          [261.63, 1], [293.66, 1], [329.63, 1], [261.63, 1],
+          [293.66, .5], [329.63, .5], [349.23, .5], [293.66, .5],
+          [329.63, 1.5], [293.66, .5], [261.63, 1], [246.94, 1], [261.63, 2]
+        ]
+      },
+      {
+        name: "We Wish You a Merry Christmas",
+        beat: .16,
+        notes: [
+          [392.00, 1], [523.25, 1], [523.25, .5], [587.33, .5],
+          [523.25, .5], [493.88, .5], [440.00, 1], [440.00, 1],
+          [587.33, 1], [587.33, .5], [659.25, .5], [587.33, .5],
+          [523.25, .5], [493.88, 1], [392.00, 1], [392.00, 1],
+          [659.25, 1], [659.25, .5], [698.46, .5], [659.25, .5],
+          [587.33, .5], [523.25, 1], [440.00, 1], [392.00, .5],
+          [392.00, .5], [440.00, 1], [587.33, 1], [493.88, 1], [523.25, 2]
+        ]
+      },
+      {
+        name: "Joy to the World",
+        beat: .18,
+        notes: [
+          [523.25, 2], [493.88, 1.5], [440.00, .5], [392.00, 2],
+          [349.23, 1.5], [329.63, .5], [293.66, 2], [261.63, 2],
+          [392.00, 1], [440.00, 1], [440.00, 1], [493.88, 1],
+          [493.88, 1], [523.25, 2]
+        ]
+      }
+    ];
+    let tuneOrder = [];
+    let tuneCursor = 0;
+
+    function activeCalendar() {
+      return calendars[activeCalendarKey];
+    }
+
+    function activeOpenedDoors() {
+      return opened[activeCalendarKey];
+    }
+
+    function safeOpenedDays() {
+      const announcements = activeCalendar().announcements;
+      return [...activeOpenedDoors()].filter(day => Number.isInteger(day) && day >= 1 && day <= announcements.length);
+    }
+
+    function saveProgress() {
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const announcements = activeCalendar().announcements;
+      const count = safeOpenedDays().length;
+      progressLabel.textContent = `Your ${activeCalendar().shortName} festive catch-up`;
+      progressText.textContent = `${count} of ${announcements.length} opened`;
+      progressBar.style.width = `${(count / announcements.length) * 100}%`;
+      progressBar.parentElement.setAttribute("aria-label", `${count} of ${announcements.length} doors opened in the ${activeCalendar().shortName} calendar`);
+    }
+
+    function updateSoundButton() {
+      soundButton.textContent = muted ? "🔕" : "🔔";
+      soundButton.setAttribute("aria-pressed", String(muted));
+      soundButton.setAttribute("aria-label", muted ? "Enable Christmas sounds" : "Mute Christmas sounds");
+      soundButton.title = muted ? "Enable Christmas sounds" : "Mute Christmas sounds";
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function stopChristmasChime() {
+      activeSoundNodes.forEach(node => {
+        try { node.stop(); } catch { /* The node may already have ended. */ }
+        try { node.disconnect(); } catch { /* Safe cleanup for older browsers. */ }
+      });
+      activeSoundNodes = [];
+    }
+
+    function shuffleTunes() {
+      tuneOrder = christmasTunes.map((_, index) => index);
+      for (let index = tuneOrder.length - 1; index > 0; index -= 1) {
+        const swapWith = Math.floor(Math.random() * (index + 1));
+        [tuneOrder[index], tuneOrder[swapWith]] = [tuneOrder[swapWith], tuneOrder[index]];
+      }
+      tuneCursor = 0;
+    }
+
+    function nextChristmasTune() {
+      if (tuneCursor >= tuneOrder.length) shuffleTunes();
+      return christmasTunes[tuneOrder[tuneCursor++]];
+    }
+
+    function playChristmasChime() {
+      if (muted) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      audioContext ||= new AudioCtx();
+      if (audioContext.state === "suspended") audioContext.resume();
+
+      stopChristmasChime();
+
+      const tune = nextChristmasTune();
+      const start = audioContext.currentTime + .025;
+      let beatOffset = 0;
+
+      tune.notes.forEach(([frequency, beats]) => {
+        const noteStart = start + beatOffset * tune.beat;
+        const noteLength = Math.max(.12, beats * tune.beat - .025);
+
+        // Three softly mixed partials give each note a bright music-box and sleigh-bell tone.
+        [
+          { ratio: 1, type: "triangle", level: .09 },
+          { ratio: 2, type: "sine", level: .038 },
+          { ratio: 3, type: "sine", level: .014 }
+        ].forEach(partial => {
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          oscillator.type = partial.type;
+          oscillator.frequency.setValueAtTime(frequency * partial.ratio, noteStart);
+          gain.gain.setValueAtTime(.0001, noteStart);
+          gain.gain.exponentialRampToValueAtTime(partial.level, noteStart + .012);
+          gain.gain.exponentialRampToValueAtTime(.0001, noteStart + noteLength);
+          oscillator.connect(gain).connect(audioContext.destination);
+          oscillator.start(noteStart);
+          oscillator.stop(noteStart + noteLength + .02);
+          activeSoundNodes.push(oscillator);
+        });
+
+        beatOffset += beats;
+      });
+    }
+
+    function fillDialog(item) {
+      document.getElementById("modalDay").textContent = String(item.day).padStart(2, "0");
+      document.getElementById("modalIcon").textContent = item.icon;
+      document.getElementById("modalCategory").textContent = item.category;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalStatus").textContent = item.status;
+      document.getElementById("modalSummary").textContent = item.summary;
+      const why = document.getElementById("modalWhy");
+      why.textContent = item.why;
+      const strong = document.createElement("strong");
+      strong.textContent = "Why it matters: ";
+      why.prepend(strong);
+      document.getElementById("modalLink").href = item.url;
+    }
+
+    function openDoor(button, item) {
+      const openedDoors = activeOpenedDoors();
+      const firstOpen = !openedDoors.has(item.day);
+      openedDoors.add(item.day);
+      button.classList.add("is-open");
+      button.setAttribute("aria-label", `Day ${item.day}, opened: ${item.title}. Open details`);
+      saveProgress();
+      playChristmasChime();
+      fillDialog(item);
+      setTimeout(() => dialog.showModal(), firstOpen ? 480 : 130);
+      if (firstOpen) showToast(`${activeCalendar().shortName} day ${item.day} unwrapped — ${item.title}`);
+    }
+
+    function renderCalendar() {
+      const selectedCalendar = activeCalendar();
+      const openedDoors = activeOpenedDoors();
+      calendar.replaceChildren();
+      calendar.setAttribute("aria-label", selectedCalendar.ariaLabel);
+      calendar.setAttribute("aria-labelledby", `${activeCalendarKey}CalendarTab`);
+
+      selectedCalendar.announcements.forEach(item => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `door${openedDoors.has(item.day) ? " is-open" : ""}`;
+        button.dataset.day = item.day;
+        button.setAttribute("aria-label", openedDoors.has(item.day) ? `Day ${item.day}, opened: ${item.title}. Open details` : `Open day ${item.day}: ${item.title}`);
+
+        const frame = document.createElement("span");
+        frame.className = "door-frame";
+
+        const reveal = document.createElement("span");
+        reveal.className = "door-reveal";
+        reveal.innerHTML = `<span class="reveal-icon" aria-hidden="true">${item.icon}</span><span class="reveal-category">${item.category}</span><span class="reveal-title">${item.title}</span><span class="reveal-prompt">Open details →</span>`;
+
+        const front = document.createElement("span");
+        front.className = "door-front";
+        front.innerHTML = `<span class="door-number">${String(item.day).padStart(2, "0")}</span><span class="door-label">${selectedCalendar.doorLabel}</span><span class="door-knob" aria-hidden="true"></span>`;
+
+        frame.append(reveal, front);
+        button.append(frame);
+        button.addEventListener("click", () => openDoor(button, item));
+        calendar.append(button);
+      });
+
+      updateProgress();
+    }
+
+    function selectCalendar(calendarKey, announce = true) {
+      if (!calendars[calendarKey]) return;
+      if (dialog.open) dialog.close();
+      activeCalendarKey = calendarKey;
+      const selectedCalendar = activeCalendar();
+      calendarTabs.forEach(tab => {
+        const selected = tab.dataset.calendar === calendarKey;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      currentCalendarTitle.textContent = selectedCalendar.name;
+      currentCalendarDescription.textContent = selectedCalendar.description;
+      document.body.dataset.calendar = calendarKey;
+      renderCalendar();
+      if (announce) showToast(`${selectedCalendar.shortName} calendar selected`);
+    }
+
+    calendarTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectCalendar(tab.dataset.calendar));
+      tab.addEventListener("keydown", event => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        let targetIndex = index;
+        if (event.key === "ArrowLeft") targetIndex = (index - 1 + calendarTabs.length) % calendarTabs.length;
+        if (event.key === "ArrowRight") targetIndex = (index + 1) % calendarTabs.length;
+        if (event.key === "Home") targetIndex = 0;
+        if (event.key === "End") targetIndex = calendarTabs.length - 1;
+        calendarTabs[targetIndex].focus();
+        selectCalendar(calendarTabs[targetIndex].dataset.calendar);
+      });
+    });
+
+    document.getElementById("modalClose").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      const rect = dialog.getBoundingClientRect();
+      const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+      if (outside) dialog.close();
+    });
+
+    soundButton.addEventListener("click", () => {
+      muted = !muted;
+      if (muted) stopChristmasChime();
+      updateSoundButton();
+      showToast(muted ? "Christmas sounds muted" : "Christmas sounds enabled");
+      if (!muted) playChristmasChime();
+    });
+
+    resetButton.addEventListener("click", () => {
+      activeOpenedDoors().clear();
+      renderCalendar();
+      showToast(`${activeCalendar().shortName} doors are ready to unwrap again`);
+    });
+
+    updateSoundButton();
+    selectCalendar("ai", false);
+  </script>
+</body>
+</html>
